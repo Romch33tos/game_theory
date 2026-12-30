@@ -55,3 +55,31 @@ class Game:
       self.add_button.destroy()
       self.multiply_button.destroy()
       self.restart_button.pack(pady = 15)
+
+  def restart_game(self):
+    self.restart_button.pack_forget()
+    self.current_score = 1
+    self.move_count = 1
+    self.target_score = random.randint(128, 1024)
+    self.add_value = random.randint(1, 5)
+    self.multiply_value = random.randint(2, 5)
+
+    self.target_label.configure(text = f"Нужно набрать: {self.target_score}")
+    self.player_label.configure(text = "Ход первого игрока:")
+    self.score_label.configure(text = self.current_score)
+
+    self.add_button = CTkButton(
+      self.root, width = 160, height = 60,
+      text = f"+ {self.add_value}", font = ("Arial", 26),
+      corner_radius = 8, command = self.make_add_move,
+      fg_color = "#1a6bc4", text_color = "white", hover_color = "#1a4b8c"
+    )
+    self.add_button.pack(side = 'left', anchor = 'sw', padx = 10, pady = 10)
+
+    self.multiply_button = CTkButton(
+      self.root, width = 160, height = 60,
+      text = f"× {self.multiply_value}", font = ("Arial", 26),
+      corner_radius = 8, command = self.make_multiply_move,
+      fg_color = "#1a6bc4", text_color = "white", hover_color = "#1a4b8c"
+    )
+    self.multiply_button.pack(side = 'right', anchor = 'se', padx = 10, pady = 10)
