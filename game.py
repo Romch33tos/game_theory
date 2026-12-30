@@ -47,3 +47,11 @@ class Game:
     player_text = "Ход первого игрока:" if self.move_count % 2 != 0 else "Ход второго игрока:"
     self.player_label.configure(text = player_text)
     self.check_winner()
+
+  def check_winner(self):
+    if self.current_score >= self.target_score:
+      winner_text = "Первый игрок победил!" if self.move_count % 2 == 0 else "Второй игрок победил!"
+      self.player_label.configure(text = winner_text)
+      self.add_button.destroy()
+      self.multiply_button.destroy()
+      self.restart_button.pack(pady = 15)
