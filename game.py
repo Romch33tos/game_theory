@@ -11,3 +11,14 @@ class Game:
     self.multiply_value = random.randint(2, 5)
     self.root = CTk()
     self.setup_ui()
+
+  def is_winning_position(self, score, moves_left):
+    if score >= self.target_score:
+      return moves_left % 2 == 0
+    if moves_left == 0:
+      return False
+    options = [
+      self.is_winning_position(score + self.add_value, moves_left - 1),
+      self.is_winning_position(score * self.multiply_value, moves_left - 1)
+    ]
+    return any(options) if (moves_left - 1) % 2 == 0 else all(options)
