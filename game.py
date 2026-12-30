@@ -121,3 +121,32 @@ class Game:
       font = ("Arial", 22), text_color = "white"
     )
     self.player_label.pack(anchor = 'w', padx = 8, pady = 4)
+
+    self.add_button = CTkButton(
+      self.root, width = 160, height = 60,
+      text = f"+ {self.add_value}", font = ("Arial", 26),
+      corner_radius = 8, command = self.make_add_move,
+      fg_color = "#1a6bc4", text_color = "white", hover_color = "#1a4b8c"
+    )
+    self.add_button.pack(side = 'left', anchor = 'sw', padx = 10, pady = 10)
+
+    self.multiply_button = CTkButton(
+      self.root, width = 160, height = 60,
+      text = f"× {self.multiply_value}", font = ("Arial", 26),
+      corner_radius = 8, command = self.make_multiply_move,
+      fg_color = "#1a6bc4", text_color = "white", hover_color = "#1a4b8c"
+    )
+    self.multiply_button.pack(side = 'right', anchor = 'se', padx = 10, pady = 10)
+
+    self.restart_button = CTkButton(
+      self.root, width = 180, height = 60,
+      text = "Ещё раз?", font = ("Arial", 24),
+      corner_radius = 8, command = self.restart_game,
+      fg_color = "#1a6bc4", text_color = "white", hover_color = "#1a4b8c"
+    )
+    self.restart_button.pack(anchor = 'center', padx = 8, pady = 10)
+    self.restart_button.pack_forget()
+
+if __name__ == "__main__":
+  game = Game()
+  game.root.mainloop()
