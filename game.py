@@ -22,3 +22,12 @@ class Game:
       self.is_winning_position(score * self.multiply_value, moves_left - 1)
     ]
     return any(options) if (moves_left - 1) % 2 == 0 else all(options)
+
+  def show_hint(self, event):
+    winning_moves = [s for s in range(0, self.target_score) if self.is_winning_position(s, 1)]
+    if winning_moves:
+      self.score_label.configure(text = winning_moves[0])
+      self.root.after(200, self.clear_hint)
+
+  def clear_hint(self):
+    self.score_label.configure(text = self.current_score)
